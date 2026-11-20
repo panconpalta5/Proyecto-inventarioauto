@@ -7,10 +7,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
-import com.tuapp.inventarioauto.data.local.AppDatabase
-import com.tuapp.inventarioauto.repository.ProductoRepository
-import com.tuapp.inventarioauto.ui.navigation.AppNavigation
-import com.tuapp.inventarioauto.ui.producto.ProductoViewModel
+import com.tuapp.inventarioauto.model.data.local.AppDatabase
+import com.tuapp.inventarioauto.model.repository.ProductoRepository
+import com.tuapp.inventarioauto.navigation.AppNavigation
+import com.tuapp.inventarioauto.viewmodel.ProductoViewModel
 import com.tuapp.inventarioauto.ui.theme.InventarioautoTheme
 
 class MainActivity : ComponentActivity() {
