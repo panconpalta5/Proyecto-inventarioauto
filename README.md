@@ -1,8 +1,8 @@
-# Taller Automotriz - Inventario y Gestión
+# APP Taller Automotriz - Inventario y Gestión
 
 ## Integrantes del Proyecto
-- [Tu Nombre y Apellido]
-- [Nombre y Apellido de tu Compañero/a]
+- Benjamin Paredes
+- Mathias Beltran
 
 ## Descripción de Funcionalidades
 Esta aplicación es un sistema integral de gestión de inventario para un taller mecánico automotriz. Permite a los administradores y operadores mantener un control estricto sobre las piezas, insumos y herramientas, evitando quiebres de stock. 
@@ -57,8 +57,3 @@ Este proyecto emplea un modelo Cliente/Servidor.
 4. Sincroniza el proyecto con Gradle.
 5. Selecciona tu dispositivo/emulador y presiona el botón **Run ('app')**.
 6. Inicia sesión con `admin` / `admin`.
-
-## Evidencias de Planificación (Trello)
-> **Nota para los alumnos:** Insertar aquí el enlace a su tablero de Trello o reemplazar este bloque adjuntando capturas de pantalla de la distribución de las historias de usuario y el progreso semanal.
-
-[Enlace al tablero de Trello del Equipo](#)
