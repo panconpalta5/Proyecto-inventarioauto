@@ -10,12 +10,12 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.tuapp.inventarioauto.viewmodel.ProductoViewModel
+import com.tuapp.inventarioauto.viewmodel.ProveedorViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ProveedoresScreen(viewModel: ProductoViewModel, onNavigateToForm: () -> Unit, onNavigateBack: () -> Unit) {
-    val proveedores by viewModel.proveedoresStream.collectAsState(initial = emptyList())
+fun ProveedoresScreen(viewModel: ProveedorViewModel, onNavigateToForm: () -> Unit, onNavigateBack: () -> Unit) {
+    val proveedores by viewModel.proveedores.collectAsState()
 
     Scaffold(
         topBar = {

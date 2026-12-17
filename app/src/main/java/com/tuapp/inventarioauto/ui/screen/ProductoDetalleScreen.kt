@@ -14,17 +14,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.tuapp.inventarioauto.viewmodel.ProductoViewModel
+import com.tuapp.inventarioauto.viewmodel.MovimientoViewModel
+import com.tuapp.inventarioauto.viewmodel.UsuarioViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProductoDetalleScreen(
-    viewModel: ProductoViewModel,
+    productoViewModel: ProductoViewModel,
+    movimientoViewModel: MovimientoViewModel,
+    usuarioViewModel: UsuarioViewModel,
     onNavigateToEdit: () -> Unit,
     onNavigateBack: () -> Unit
 ) {
-    val producto by viewModel.productoSeleccionado.collectAsState()
-    val movimientos by viewModel.movimientos.collectAsState()
-    val usuarioActivo by viewModel.usuarioActual.collectAsState()
+    val producto by productoViewModel.productoSeleccionado.collectAsState()
+    val movimientos by movimientoViewModel.movimientos.collectAsState()
+    val usuarioActivo by usuarioViewModel.usuarioActual.collectAsState()
 
     val opcionesMovimiento = listOf(
         "Ingreso (compra/recepción)",
@@ -67,7 +71,7 @@ fun ProductoDetalleScreen(
                         Text("Inventario", style = MaterialTheme.typography.titleMedium)
                         Text("Cantidad Actual: ${prod.cantidad}")
                         Text("Stock Mínimo: ${prod.stockMinimo}")
-                        Text("Ubicación: Zona ${prod.zona.ifBlank { "N/A" }}, Estante ${prod.estante.ifBlank { "N/A" }}, Repisa ${prod.repisa.ifBlank { "N/A" }}")
+                        Text("Ubicación: ${prod.ubicacion.ifBlank { "N/A" }}")
                     }
                 }
 
@@ -116,7 +120,7 @@ fun ProductoDetalleScreen(
                     Spacer(modifier = Modifier.height(16.dp))
                     Button(
                         onClick = {
-                            viewModel.eliminarProductoSeleccionado {
+                            productoViewModel.eliminarProductoSeleccionado {
                                 onNavigateBack()
                             }
                         },
@@ -161,8 +165,12 @@ fun ProductoDetalleScreen(
                                 onValueChange = { cantidadMovimiento = it },
                                 label = { Text("Cantidad") },
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                                modifier = Modifier.fillMaxWidth()
+                                modifier = Modifier.fillMaxWidth(),
+                                isError = cantidadMovimiento.isNotBlank() && (cantidadMovimiento.toIntOrNull() == null || cantidadMovimiento.toInt() <= 0)
                             )
+                            if (cantidadMovimiento.isNotBlank() && (cantidadMovimiento.toIntOrNull() == null || cantidadMovimiento.toInt() <= 0)) {
+                                Text("La cantidad debe ser mayor a 0", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                            }
                             Spacer(modifier = Modifier.height(8.dp))
 
                             OutlinedTextField(
@@ -177,7 +185,7 @@ fun ProductoDetalleScreen(
                         Button(onClick = {
                             val cantidad = cantidadMovimiento.toIntOrNull() ?: 0
                             if (cantidad != 0) {
-                                viewModel.registrarMovimiento(prod, tipoMovimiento, cantidad, motivoMovimiento)
+                                movimientoViewModel.registrarMovimiento(prod, tipoMovimiento, cantidad, motivoMovimiento)
                                 mostrarDialogoMovimiento = false
                                 cantidadMovimiento = ""
                                 motivoMovimiento = ""

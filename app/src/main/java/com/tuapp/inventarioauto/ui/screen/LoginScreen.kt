@@ -8,10 +8,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import com.tuapp.inventarioauto.viewmodel.ProductoViewModel
+import com.tuapp.inventarioauto.viewmodel.UsuarioViewModel
 
 @Composable
-fun LoginScreen(navController: NavController, viewModel: ProductoViewModel) {
+fun LoginScreen(navController: NavController, viewModel: UsuarioViewModel) {
     var usuario by remember { mutableStateOf("") }
     var contrasena by remember { mutableStateOf("") }
     var error by remember { mutableStateOf(false) }

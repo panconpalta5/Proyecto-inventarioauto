@@ -1,29 +1,27 @@
 package com.tuapp.inventarioauto.model.network
 
-import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
+import com.tuapp.inventarioauto.model.data.Proveedor
+import retrofit2.Response
+import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.GET
-
-data class ProveedorDto(
-    val id: Int,
-    val name: String,
-    val email: String,
-    val phone: String
-)
+import retrofit2.http.POST
+import retrofit2.http.PUT
+import retrofit2.http.Path
 
 interface ProveedorApi {
-    @GET("users")
-    suspend fun getProveedores(): List<ProveedorDto>
-}
+    @GET("api/proveedores")
+    suspend fun getProveedores(): Response<List<Proveedor>>
 
-object RetrofitInstance {
-    private const val BASE_URL = "https://jsonplaceholder.typicode.com/"
+    @GET("api/proveedores/{id}")
+    suspend fun getProveedorById(@Path("id") id: Int): Response<Proveedor>
 
-    val api: ProveedorApi by lazy {
-        Retrofit.Builder()
-            .baseUrl(BASE_URL)
-            .addConverterFactory(GsonConverterFactory.create())
-            .build()
-            .create(ProveedorApi::class.java)
-    }
+    @POST("api/proveedores")
+    suspend fun createProveedor(@Body proveedor: Proveedor): Response<Proveedor>
+
+    @PUT("api/proveedores/{id}")
+    suspend fun updateProveedor(@Path("id") id: Int, @Body proveedor: Proveedor): Response<Proveedor>
+
+    @DELETE("api/proveedores/{id}")
+    suspend fun deleteProveedor(@Path("id") id: Int): Response<Unit>
 }

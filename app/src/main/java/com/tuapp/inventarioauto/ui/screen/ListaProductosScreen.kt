@@ -25,19 +25,19 @@ import androidx.compose.ui.window.Dialog
 import androidx.print.PrintHelper
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.qrcode.QRCodeWriter
-import com.tuapp.inventarioauto.model.data.local.ProductoEntity
-import kotlinx.coroutines.flow.Flow
+import com.tuapp.inventarioauto.model.data.Producto
+import com.tuapp.inventarioauto.viewmodel.ProductoViewModel
 import java.io.File
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ListaProductosScreen(
-    productosStream: Flow<List<ProductoEntity>>,
+    productoViewModel: ProductoViewModel,
     onNavigateToForm: () -> Unit,
     onNavigateToScanner: () -> Unit,
-    onProductoSelected: (ProductoEntity) -> Unit
+    onProductoSelected: (Producto) -> Unit
 ) {
-    val productos by productosStream.collectAsState(initial = emptyList())
+    val productos by productoViewModel.productos.collectAsState()
     var qrCodeVisible by remember { mutableStateOf<String?>(null) }
     var searchQuery by remember { mutableStateOf("") }
 
@@ -154,7 +154,7 @@ fun ListaProductosScreen(
 }
 
 @Composable
-fun ProductoItem(producto: ProductoEntity, onClick: () -> Unit, onGenerateQr: () -> Unit) {
+fun ProductoItem(producto: Producto, onClick: () -> Unit, onGenerateQr: () -> Unit) {
     var imagenBitmap by remember(producto.imagenUri) { mutableStateOf<Bitmap?>(null) }
 
     LaunchedEffect(producto.imagenUri) {

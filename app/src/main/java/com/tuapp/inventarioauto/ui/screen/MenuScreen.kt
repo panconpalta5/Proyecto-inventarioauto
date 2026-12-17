@@ -9,11 +9,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import com.tuapp.inventarioauto.viewmodel.ProductoViewModel
+import com.tuapp.inventarioauto.viewmodel.UsuarioViewModel
 
 @Composable
-fun MenuScreen(navController: NavController, viewModel: ProductoViewModel) {
-    val usuarioActivo by viewModel.usuarioActual.collectAsState()
+fun MenuScreen(navController: NavController, usuarioViewModel: UsuarioViewModel) {
+    val usuarioActivo by usuarioViewModel.usuarioActual.collectAsState()
 
     Column(
         modifier = Modifier.fillMaxSize().padding(16.dp),

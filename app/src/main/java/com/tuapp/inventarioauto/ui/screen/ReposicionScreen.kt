@@ -16,16 +16,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import com.tuapp.inventarioauto.model.data.local.ProductoEntity
+import com.tuapp.inventarioauto.model.data.Producto
 import com.tuapp.inventarioauto.viewmodel.ProductoViewModel
+import com.tuapp.inventarioauto.viewmodel.MovimientoViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ReposicionScreen(
-    viewModel: ProductoViewModel,
+    productoViewModel: ProductoViewModel,
+    movimientoViewModel: MovimientoViewModel,
     onNavigateBack: () -> Unit
 ) {
-    val productosBajoStock by viewModel.productosBajoStock.collectAsState(initial = emptyList())
+    val productosBajoStock by productoViewModel.productosBajoStock.collectAsState(initial = emptyList())
     val context = LocalContext.current
 
     Scaffold(
@@ -43,7 +45,7 @@ fun ReposicionScreen(
             if (productosBajoStock.isNotEmpty()) {
                 ExtendedFloatingActionButton(
                     onClick = {
-                        val buffer = 5 // Pequeño margen para pedir un poco más del mínimo
+                        val buffer = 5
                         val cuerpoCorreo = buildString {
                             append("Hola,\n\nPor favor, necesitamos reponer los siguientes productos:\n\n")
                             productosBajoStock.forEach { p ->
@@ -91,7 +93,7 @@ fun ReposicionScreen(
 }
 
 @Composable
-fun ProductoBajoStockItem(producto: ProductoEntity) {
+fun ProductoBajoStockItem(producto: Producto) {
     val buffer = 5
     val sugerido = (producto.stockMinimo - producto.cantidad) + buffer
 

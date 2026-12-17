@@ -4,7 +4,6 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.tuapp.inventarioauto.model.repository.ProductoRepository
 import com.tuapp.inventarioauto.ui.screen.LoginScreen
 import com.tuapp.inventarioauto.ui.screen.CrearUsuarioScreen
 import com.tuapp.inventarioauto.ui.screen.MenuScreen
@@ -16,6 +15,9 @@ import com.tuapp.inventarioauto.ui.screen.ProductoFormScreen
 import com.tuapp.inventarioauto.ui.screen.ScannerScreen
 import com.tuapp.inventarioauto.ui.screen.ReposicionScreen
 import com.tuapp.inventarioauto.viewmodel.ProductoViewModel
+import com.tuapp.inventarioauto.viewmodel.ProveedorViewModel
+import com.tuapp.inventarioauto.viewmodel.UsuarioViewModel
+import com.tuapp.inventarioauto.viewmodel.MovimientoViewModel
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
@@ -23,8 +25,10 @@ import androidx.compose.animation.slideOutHorizontally
 
 @Composable
 fun AppNavigation(
-    repository: ProductoRepository,
-    viewModel: ProductoViewModel
+    productoViewModel: ProductoViewModel,
+    proveedorViewModel: ProveedorViewModel,
+    usuarioViewModel: UsuarioViewModel,
+    movimientoViewModel: MovimientoViewModel
 ) {
     val navController = rememberNavController()
 
@@ -37,25 +41,26 @@ fun AppNavigation(
         popExitTransition = { slideOutHorizontally(targetOffsetX = { 1000 }) + fadeOut() }
     ) {
         composable("login") {
-            LoginScreen(navController = navController, viewModel = viewModel)
+            LoginScreen(navController = navController, viewModel = usuarioViewModel)
         }
 
         composable("menu_principal") {
-            MenuScreen(navController = navController, viewModel = viewModel)
+            MenuScreen(navController = navController, usuarioViewModel = usuarioViewModel)
         }
 
         composable("lista_productos") {
             ListaProductosScreen(
-                productosStream = repository.productosStream,
+                productoViewModel = productoViewModel,
                 onNavigateToForm = {
-                    viewModel.prepararNuevoProducto()
+                    productoViewModel.prepararNuevoProducto()
                     navController.navigate("formulario_producto")
                 },
                 onNavigateToScanner = {
                     navController.navigate("scanner")
                 },
                 onProductoSelected = { producto ->
-                    viewModel.seleccionarProducto(producto)
+                    productoViewModel.seleccionarProducto(producto)
+                    producto.id?.let { movimientoViewModel.cargarMovimientosPorProducto(it) }
                     navController.navigate("detalle_producto")
                 }
             )
@@ -63,7 +68,9 @@ fun AppNavigation(
 
         composable("detalle_producto") {
             ProductoDetalleScreen(
-                viewModel = viewModel,
+                productoViewModel = productoViewModel,
+                movimientoViewModel = movimientoViewModel,
+                usuarioViewModel = usuarioViewModel,
                 onNavigateToEdit = {
                     navController.navigate("formulario_producto")
                 },
@@ -75,25 +82,25 @@ fun AppNavigation(
 
         composable("formulario_producto") {
             ProductoFormScreen(
-                viewModel = viewModel,
+                viewModel = productoViewModel,
                 onNavigateBack = { navController.popBackStack() }
             )
         }
 
         composable("scanner") {
-            ScannerScreen(navController = navController, viewModel = viewModel)
+            ScannerScreen(navController = navController, viewModel = productoViewModel)
         }
 
         composable("crear_usuario") {
             CrearUsuarioScreen(
-                viewModel = viewModel,
+                viewModel = usuarioViewModel,
                 onNavigateBack = { navController.popBackStack() }
             )
         }
 
         composable("lista_proveedores") {
             ProveedoresScreen(
-                viewModel = viewModel,
+                viewModel = proveedorViewModel,
                 onNavigateToForm = { navController.navigate("formulario_proveedor") },
                 onNavigateBack = { navController.popBackStack() }
             )
@@ -101,14 +108,15 @@ fun AppNavigation(
 
         composable("formulario_proveedor") {
             ProveedorFormScreen(
-                viewModel = viewModel,
+                viewModel = proveedorViewModel,
                 onNavigateBack = { navController.popBackStack() }
             )
         }
 
         composable("reposicion") {
             ReposicionScreen(
-                viewModel = viewModel,
+                productoViewModel = productoViewModel,
+                movimientoViewModel = movimientoViewModel,
                 onNavigateBack = { navController.popBackStack() }
             )
         }
